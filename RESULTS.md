@@ -30,8 +30,8 @@ Exploratory Data Analysis was performed to understand the distributions and rela
 - Petal length and petal width had a strong positive correlation.
 - The scatterplots provided an early indication of which species might be more difficult for KNN to distinguish.
 
-
-
+![Iris_Correlations](iris_corr.png)
+![Iris Pairplot](iris_pairplot.png)
 
 
 ## Model Performance Comparison
@@ -90,6 +90,8 @@ Training confusion matrices were examined for k = 15, 17, and 19.
 - Increasing k from 15 to 19 resulted in more training misclassifications.
 - This behavior was consistent with the overlap between Versicolor and Virginica observed during EDA.
 
+![Iris_LinePlot](train_test_compare.png)
+
 ## Final Conclusion
 
 This project explored Iris flower species classification using K-Nearest Neighbors (KNN), focusing on how different values of k influence classification decisions and predictive performance.
@@ -99,5 +101,3 @@ The exploratory analysis provided an early indication of the model's classificat
 The experiments demonstrated that increasing the number of neighbors did not guarantee better predictive performance. Testing accuracy fluctuated across different k values, reaching 100% at k = 13, 15, 17, and 19. However, training accuracy began declining after k = 15.
 
 Overall, the project highlighted the importance of choosing an appropriate number of neighbors rather than simply increasing k. It also provided practical experience with exploratory data analysis, feature scaling, KNN classification, evaluation metrics, and confusion matrix analysis.
-
-Remove the outdated confusion matrix section
