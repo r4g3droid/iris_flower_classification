@@ -62,35 +62,38 @@ Precision, recall, and F1-score were calculated using macro averaging.
 - Testing accuracy reached 100% at k = 13 and remained there through k = 19.
 - Increasing the number of neighbors did not necessarily improve training accuracy or guarantee better testing performance.
 
-
+![Iris_LinePlot](train_test_compare.png)
 
 ## Confusion Matrix Analysis
 
-Confusion matrices were used to examine actual and predicted species and understand how classification decisions changed with different values of k.
+Confusion matrices were examined to understand how classification errors changed with different values of k.
 
-### Testing Results
+### Testing Results: k = 11 and k = 13
 
-- At k = 11, three test observations were misclassified, involving Versicolor and Virginica.
-- At k = 13, all 30 test observations were classified correctly.
+- At k = 11, three test observations were misclassified:
+  - Two actual Virginica observations were predicted as Versicolor.
+  - One actual Versicolor observation was predicted as Virginica.
+- At k = 13, all 30 test observations were classified correctly, with no misclassifications.
 
-### Training Results
+This showed that the three classification errors observed at k = 11 were no longer present at k = 13, corresponding to the increase in testing accuracy from 90% to 100%.
 
-Training confusion matrices were examined for k = 15, 17, and 19.
+### Training Results: k = 15, 17, and 19
 
-| k  | Training Misclassifications |
-| -- | --------------------------- |
-| 15 | 4                           |
-| 17 | 7                           |
-| 19 | 8                           |
+| k | Total Errors | Virginica Predicted as Versicolor | Versicolor Predicted as Virginica |
+| -: | -----------: | --------------------------------: | --------------------------------: |
+| 15 | 4 | 3 | 1 |
+| 17 | 7 | 5 | 2 |
+| 19 | 8 | 6 | 2 |
 
 ### Observations
 
-- The training misclassifications involved Versicolor and Virginica.
-- Setosa remained correctly classified in these training results.
-- Increasing k from 15 to 19 resulted in more training misclassifications.
-- This behavior was consistent with the overlap between Versicolor and Virginica observed during EDA.
+- All training misclassifications involved confusion between Versicolor and Virginica.
+- Virginica was more frequently misclassified as Versicolor than the reverse.
+- As k increased from 15 to 19, the number of training misclassifications increased from 4 to 8.
+- Setosa remained correctly classified in all the confusion matrices examined.
 
-![Iris_LinePlot](train_test_compare.png)
+These results were consistent with the overlap between Versicolor and Virginica observed during EDA. They also showed how increasing k changed the model's classification decisions on the training data.
+
 
 ## Final Conclusion
 
